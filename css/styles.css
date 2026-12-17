@@ -241,11 +241,11 @@ body {
 /* ----- Features Grid ----- */
 .feature-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1ft);
+  grid-template-columns: repeat(3, 1fr);
   gap: 18px;
 }
 
-feature-card {
+.feature-card {
   background-color: var(--color-beige);
   border-radius: var(--radius);
   padding: 14px;
