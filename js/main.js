@@ -4,6 +4,8 @@ Goal: To create a functioning website with interactive behaviors and dynamic abi
 */
 
 // ----- DOM Elements -----
+// Purpose: Find the HTML elements that JavaScript needs to update or control.
+// Logic: getElementById returns the matching element, or null if it is not on the page.
 const yearEl = document.getElementById("year");
 const menuBtn = document.getElementById("menuBtn");
 const mobileMenu = document.getElementById("mobileMenu");
@@ -38,7 +40,9 @@ const services = [
 // Update footer year automatically
 const setCurrentYear = () => {
   const now = new Date();
-  yearEl.textContent = now.getFullYear();
+  if (yearEl) {
+    yearEl.textContent = now.getFullYear();
+  }
 };
 // Toggle mobile menu open/close
 let isMenuOpen = false;
@@ -105,10 +109,18 @@ if (callBtn) {
 const renderFeatures = () => {
   if (!featureGrid) return; // Checks whether the target (featuredGrid) container is missing. If it is missing stop before trying to use the code.
 
+  //Clear the container first so calling this function again will not duplicate cards.
+  featureGrid.innerHTML = "";
+
   services.forEach((service) => {
     const card = document.createElement("article");
     card.classList.add("feature-card");
-    card.innerHTML = ` <img src="${service.image}" alt="${service.title}" class="feature-img" /> <h3 class="feature-title">${service.title}</h3> <p class="featured-text">${service.text}</p> `;
+    card.innerHTML = ` 
+    <img src="${service.image}" 
+    alt="${service.title}" 
+    class="feature-img" /> 
+    <h3 class="feature-title">${service.title}</h3> 
+    <p class="featured-text">${service.text}</p> `;
     featureGrid.appendChild(card);
   });
 };
